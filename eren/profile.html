@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ixova · color palette studio</title>
+  <!-- Font & icons (optional but clean) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      padding: 2rem 1.5rem;
+      color: #0f172a;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .app {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* -------- top bar -------- */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .brand h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #2563eb, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .brand small {
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: #475569;
+      -webkit-text-fill-color: #475569;
+      margin-left: 0.5rem;
+    }
+
+    .theme-toggle {
+      display: flex;
+      gap: 0.5rem;
+      background: #e9edf2;
+      padding: 0.3rem;
+      border-radius: 40px;
+    }
+    .theme-toggle button {
+      border: none;
+      background: transparent;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s;
+      color: #1e293b;
+    }
+    .theme-toggle button.active {
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      color: #0f172a;
+    }
+    .theme-toggle button:first-child.active {
+      background: white;
+    }
+    .theme-toggle button:last-child.active {
+      background: #1e293b;
+      color: white;
+    }
+
+    /* -------- main grid -------- */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    /* -------- panel (left) -------- */
+    .panel {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem 1.8rem 2rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.03);
+      border: 1px solid #eef2f6;
+      transition: background 0.2s, border 0.2s;
+    }
+    .panel h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .panel h2 span {
+      background: #eef2f6;
+      padding: 0.1rem 0.7rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .color-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .color-row label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #334155;
+    }
+    .color-input-group {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: #f1f5f9;
+      padding: 0.3rem 0.8rem 0.3rem 0.3rem;
+      border-radius: 60px;
+      border: 1px solid #e2e8f0;
+      transition: 0.15s;
+    }
+    .color-input-group:focus-within {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    }
+    .color-input-group input[type="color"] {
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+      border-radius: 40px;
+    }
+    .color-input-group input[type="text"] {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: 'Inter', monospace;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.5rem 0;
+      outline: none;
+      color: #0f172a;
+      min-width: 80px;
+    }
+    .color-input-group .hex-preview {
+      font-size: 0.7rem;
+      background: white;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+      color: #475569;
+      font-weight: 500;
+    }
+    .copy-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: #64748b;
+      font-size: 1rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 30px;
+      transition: 0.1s;
+    }
+    .copy-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.8rem;
+      border-top: 1px dashed #dce2ea;
+      padding-top: 1.8rem;
+    }
+    .preset-chip {
+      background: #f1f5f9;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.1s;
+    }
+    .preset-chip:hover {
+      border-color: #94a3b8;
+      background: #e9edf2;
+    }
+    .preset-chip .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 20px;
+      display: inline-block;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    /* -------- preview (right) -------- */
+    .preview-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem 1.8rem 2.2rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.03);
+      border: 1px solid #eef2f6;
+      transition: background 0.2s, border 0.2s;
+    }
+    .preview-card h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .preview-card h2 small {
+      font-weight: 400;
+      font-size: 0.7rem;
+      background: #eef2f6;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      color: #475569;
+    }
+
+    /* -------- website mock preview -------- */
+    .mock-browser {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #e9edf2;
+      background: #ffffff;
+      transition: background 0.2s;
+    }
+
+    /* hero */
+    .mock-hero {
+      padding: 2.2rem 2rem 2.5rem;
+      background: #2563eb; /* default, will be overridden */
+      transition: background 0.15s;
+      color: white;
+    }
+    .mock-hero h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .mock-hero p {
+      opacity: 0.8;
+      font-weight: 400;
+      font-size: 0.95rem;
+      max-width: 80%;
+    }
+    .mock-hero .btn-group {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .mock-hero .btn {
+      padding: 0.5rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      border: none;
+      background: white;
+      color: #0f172a;
+      transition: 0.1s;
+      cursor: default;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .mock-hero .btn-outline {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: white;
+      box-shadow: none;
+    }
+
+    /* content */
+    .mock-content {
+      padding: 2rem 2rem 1.5rem;
+      background: white; /* will be overridden */
+      transition: background 0.15s;
+    }
+    .mock-content .card-grid {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .mock-content .card-item {
+      flex: 1 1 120px;
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 1.2rem 1rem;
+      border: 1px solid #e9edf2;
+      transition: background 0.15s, border 0.15s;
+    }
+    .mock-content .card-item h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .mock-content .card-item p {
+      font-size: 0.75rem;
+      color: #475569;
+      margin-top: 0.2rem;
+    }
+    .mock-tag {
+      display: inline-block;
+      background: #2563eb; /* accent */
+      color: white;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.15rem 0.8rem;
+      border-radius: 40px;
+      margin-top: 0.4rem;
+      transition: background 0.15s;
+    }
+
+    .mock-footer {
+      padding: 1.2rem 2rem;
+      border-top: 1px solid #eef2f6;
+      font-size: 0.7rem;
+      color: #64748b;
+      display: flex;
+      gap: 1.5rem;
+      background: white;
+      transition: background 0.15s, border 0.15s;
+    }
+
+    /* dark theme overrides (applied to .dark) */
+    .dark body {
+      background: #0f172a;
+    }
+    .dark .panel,
+    .dark .preview-card,
+    .dark .mock-browser,
+    .dark .mock-content,
+    .dark .mock-footer,
+    .dark .mock-browser {
+      background: #1e293b !important;
+      border-color: #2d3a4f !important;
+    }
+    .dark .panel h2,
+    .dark .preview-card h2,
+    .dark .brand small,
+    .dark .mock-footer {
+      color: #cbd5e1 !important;
+    }
+    .dark .panel h2 span,
+    .dark .preview-card h2 small {
+      background: #2d3a4f;
+      color: #94a3b8;
+    }
+    .dark .color-input-group {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .dark .color-input-group input[type="text"] {
+      color: #f1f5f9;
+    }
+    .dark .color-input-group .hex-preview {
+      background: #2d3a4f;
+      color: #cbd5e1;
+    }
+    .dark .preset-chip {
+      background: #2d3a4f;
+      color: #e2e8f0;
+    }
+    .dark .preset-chip:hover {
+      background: #3b4a62;
+    }
+    .dark .mock-content .card-item {
+      background: #0f172a;
+      border-color: #2d3a4f;
+    }
+    .dark .mock-content .card-item p {
+      color: #94a3b8;
+    }
+    .dark .theme-toggle {
+      background: #1e293b;
+    }
+    .dark .theme-toggle button {
+      color: #cbd5e1;
+    }
+    .dark .theme-toggle button.active {
+      background: #0f172a;
+      color: white;
+    }
+    .dark .theme-toggle button:last-child.active {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .dark .copy-btn {
+      color: #94a3b8;
+    }
+    .dark .copy-btn:hover {
+      background: #2d3a4f;
+      color: #f1f5f9;
+    }
+
+    /* misc */
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mt-2 { margin-top: 0.8rem; }
+
+    .toast-msg {
+      background: #1e293b;
+      color: #f1f5f9;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-block;
+      margin-top: 0.6rem;
+      opacity: 0;
+      transition: 0.15s;
+    }
+    .toast-msg.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+  <!-- top bar -->
+  <div class="top-bar">
+    <div class="brand">
+      <h1>🎨 Ixova · palette <small>pick & preview</small></h1>
+    </div>
+    <div class="theme-toggle" id="themeToggle">
+      <button class="active" data-theme="light">☀️ Light</button>
+      <button data-theme="dark">🌙 Dark</button>
+    </div>
+  </div>
+
+  <!-- main grid -->
+  <div class="grid-2">
+    <!-- left panel: color controls -->
+    <div class="panel" id="colorPanel">
+      <h2>🎯 color composition <span>60·30·10</span></h2>
+
+      <div class="color-row">
+        <label>60% · primary (hero background)</label>
+        <div class="color-input-group">
+          <input type="color" id="heroColor" value="#2563EB">
+          <input type="text" id="heroHex" value="#2563EB" spellcheck="false">
+          <span class="hex-preview" id="heroPreview">#2563EB</span>
+          <button class="copy-btn" data-target="heroHex">📋</button>
+        </div>
+      </div>
+
+      <div class="color-row">
+        <label>30% · main content background</label>
+        <div class="color-input-group">
+          <input type="color" id="contentColor" value="#FFFFFF">
+          <input type="text" id="contentHex" value="#FFFFFF" spellcheck="false">
+          <span class="hex-preview" id="contentPreview">#FFFFFF</span>
+          <button class="copy-btn" data-target="contentHex">📋</button>
+        </div>
+      </div>
+
+      <div class="color-row">
+        <label>10% · accent (buttons / tags)</label>
+        <div class="color-input-group">
+          <input type="color" id="accentColor" value="#22D3EE">
+          <input type="text" id="accentHex" value="#22D3EE" spellcheck="false">
+          <span class="hex-preview" id="accentPreview">#22D3EE</span>
+          <button class="copy-btn" data-target="accentHex">📋</button>
+        </div>
+      </div>
+
+      <div class="color-row" style="margin-bottom:0.5rem;">
+        <label>text / dark color</label>
+        <div class="color-input-group">
+          <input type="color" id="textColor" value="#111827">
+          <input type="text" id="textHex" value="#111827" spellcheck="false">
+          <span class="hex-preview" id="textPreview">#111827</span>
+          <button class="copy-btn" data-target="textHex">📋</button>
+        </div>
+      </div>
+
+      <div class="preset-grid">
+        <span style="font-weight:500; font-size:0.7rem; color:#64748b; margin-right:0.2rem;">presets:</span>
+        <span class="preset-chip" data-hero="#2563EB" data-content="#FFFFFF" data-accent="#22D3EE" data-text="#111827"><span class="dot" style="background:#2563eb;"></span> Ixova</span>
+        <span class="preset-chip" data-hero="#2563EB" data-content="#FFFFFF" data-accent="#F59E0B" data-text="#111827"><span class="dot" style="background:#2563eb;"></span><span class="dot" style="background:#F59E0B;"></span> Tech</span>
+        <span class="preset-chip" data-hero="#0F172A" data-content="#FFFFFF" data-accent="#06B6D4" data-text="#0F172A"><span class="dot" style="background:#0F172A;"></span> Future</span>
+        <span class="preset-chip" data-hero="#6366F1" data-content="#FFFFFF" data-accent="#F59E0B" data-text="#111827"><span class="dot" style="background:#6366F1;"></span> Premium</span>
+      </div>
+
+      <div id="toast" class="toast-msg">✅ copied</div>
+    </div>
+
+    <!-- right: live preview -->
+    <div class="preview-card">
+      <h2>📱 live preview <small>website mock</small></h2>
+      <div class="mock-browser" id="mockBrowser">
+        <!-- hero section -->
+        <div class="mock-hero" id="mockHero" style="background: #2563EB;">
+          <h3>Ixova · evolve</h3>
+          <p>Smart mobility · AI driven · future ready</p>
+          <div class="btn-group">
+            <span class="btn" id="btnPrimary">Get started</span>
+            <span class="btn btn-outline">Learn more</span>
+          </div>
+        </div>
+        <!-- content -->
+        <div class="mock-content" id="mockContent" style="background: #FFFFFF;">
+          <div class="card-grid">
+            <div class="card-item"><h4>⚡ Power</h4><p>Efficient battery</p><span class="mock-tag" id="tagAccent">new</span></div>
+            <div class="card-item"><h4>🛸 AI</h4><p>Smart assist</p><span class="mock-tag" id="tagAccent2">beta</span></div>
+            <div class="card-item"><h4>🌍 Range</h4><p>120 km</p></div>
+          </div>
+        </div>
+        <!-- footer -->
+        <div class="mock-footer" id="mockFooter" style="background: #FFFFFF;">
+          <span>© 2026 Ixova</span>
+          <span>Privacy</span>
+          <span>Careers</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // DOM refs
+    const heroColor = document.getElementById('heroColor');
+    const heroHex = document.getElementById('heroHex');
+    const heroPreview = document.getElementById('heroPreview');
+
+    const contentColor = document.getElementById('contentColor');
+    const contentHex = document.getElementById('contentHex');
+    const contentPreview = document.getElementById('contentPreview');
+
+    const accentColor = document.getElementById('accentColor');
+    const accentHex = document.getElementById('accentHex');
+    const accentPreview = document.getElementById('accentPreview');
+
+    const textColor = document.getElementById('textColor');
+    const textHex = document.getElementById('textHex');
+    const textPreview = document.getElementById('textPreview');
+
+    const mockHero = document.getElementById('mockHero');
+    const mockContent = document.getElementById('mockContent');
+    const mockFooter = document.getElementById('mockFooter');
+    const tagAccent = document.getElementById('tagAccent');
+    const tagAccent2 = document.getElementById('tagAccent2');
+    const btnPrimary = document.getElementById('btnPrimary');
+
+    const toast = document.getElementById('toast');
+
+    // theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const app = document.getElementById('app');
+
+    // helper: update all previews & copy hex to input
+    function updatePreview() {
+      const hero = heroColor.value;
+      const content = contentColor.value;
+      const accent = accentColor.value;
+      const text = textColor.value;
+
+      // set hex inputs & previews
+      heroHex.value = hero.toUpperCase();
+      heroPreview.textContent = hero.toUpperCase();
+      contentHex.value = content.toUpperCase();
+      contentPreview.textContent = content.toUpperCase();
+      accentHex.value = accent.toUpperCase();
+      accentPreview.textContent = accent.toUpperCase();
+      textHex.value = text.toUpperCase();
+      textPreview.textContent = text.toUpperCase();
+
+      // apply to mock
+      mockHero.style.background = hero;
+      mockHero.style.color = text; // text on hero
+
+      // content background
+      mockContent.style.background = content;
+      mockFooter.style.background = content;
+      // text color in content & footer
+      mockContent.style.color = text;
+      mockFooter.style.color = text;
+      // card items text
+      const cardItems = document.querySelectorAll('.card-item');
+      cardItems.forEach(c => c.style.color = text);
+
+      // accent tags
+      tagAccent.style.background = accent;
+      tagAccent2.style.background = accent;
+      btnPrimary.style.background = accent;
+      btnPrimary.style.color = text; // contrast
+
+      // also outline button border color
+      const outlineBtn = document.querySelector('.btn-outline');
+      if (outlineBtn) {
+        outlineBtn.style.borderColor = hero; // use hero for outline
+        outlineBtn.style.color = hero;
+      }
+
+      // card borders (optional)
+      document.querySelectorAll('.card-item').forEach(c => c.style.borderColor = accent + '40');
+    }
+
+    // sync color inputs <-> hex text
+    function syncFromHex(inputColor, inputHex) {
+      inputColor.value = inputHex.value;
+      updatePreview();
+    }
+
+    // event listeners for color pickers
+    heroColor.addEventListener('input', updatePreview);
+    contentColor.addEventListener('input', updatePreview);
+    accentColor.addEventListener('input', updatePreview);
+    textColor.addEventListener('input', updatePreview);
+
+    // text inputs
+    heroHex.addEventListener('input', function() { syncFromHex(heroColor, heroHex); });
+    contentHex.addEventListener('input', function() { syncFromHex(contentColor, contentHex); });
+    accentHex.addEventListener('input', function() { syncFromHex(accentColor, accentHex); });
+    textHex.addEventListener('input', function() { syncFromHex(textColor, textHex); });
+
+    // copy buttons
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const targetId = this.dataset.target;
+        const input = document.getElementById(targetId);
+        if (input) {
+          navigator.clipboard.writeText(input.value).then(() => {
+            toast.textContent = `✅ copied ${input.value}`;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 1800);
+          }).catch(() => {
+            // fallback
+            input.select();
+            document.execCommand('copy');
+            toast.textContent = `✅ copied ${input.value}`;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 1800);
+          });
+        }
+      });
+    });
+
+    // preset chips
+    document.querySelectorAll('.preset-chip').forEach(chip => {
+      chip.addEventListener('click', function() {
+        const hero = this.dataset.hero;
+        const content = this.dataset.content;
+        const accent = this.dataset.accent;
+        const text = this.dataset.text;
+        if (hero) heroColor.value = hero;
+        if (content) contentColor.value = content;
+        if (accent) accentColor.value = accent;
+        if (text) textColor.value = text;
+        updatePreview();
+      });
+    });
+
+    // theme toggle
+    themeToggle.addEventListener('click', function(e) {
+      const target = e.target.closest('button');
+      if (!target) return;
+      const theme = target.dataset.theme;
+      if (!theme) return;
+      // update active class
+      this.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      target.classList.add('active');
+
+      if (theme === 'dark') {
+        app.classList.add('dark');
+      } else {
+        app.classList.remove('dark');
+      }
+    });
+
+    // initial load
+    updatePreview();
+  })();
+</script>
+</body>
+</html>
